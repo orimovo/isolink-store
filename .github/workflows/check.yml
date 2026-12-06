@@ -107,6 +107,10 @@ jobs:
   ci-ok:
     if: always()
     needs: [changes, check]
+    # Reads the needs context and times this run's jobs against the
+    # repo's test-time-limit property.
+    permissions:
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: orimovo/mergify-config/ci-ok@v1
