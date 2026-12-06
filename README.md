@@ -140,7 +140,7 @@ effects/community/party/
   assets/*.png         optional, for stickers and frames
 ```
 
-An effect is layers on a face or a photo: stickers (an emoji or a PNG), warps, a colour filter, particles and frames. Stickers sit on places on the face (`eyes`, `nose`, `mouth`, `top`, …) and follow it in the camera. The format is in [docs/theme-store.md](https://github.com/waggr-gb/Isolink/blob/main/docs/theme-store.md#extras-effect-packs-and-story-styles), and [`effects/official/`](effects/official/) has examples.
+An effect is layers on a face or a photo: stickers (an emoji or a PNG), warps, a colour filter, particles and frames. Stickers sit on places on the face (`eyes`, `nose`, `mouth`, `top`, …) and follow it in the camera. The format is in [docs/theme-store.md](https://github.com/orimovo/Isolink/blob/main/docs/theme-store.md#extras-effect-packs-and-story-styles), and [`effects/official/`](effects/official/) has examples.
 
 ### An app
 
@@ -152,7 +152,7 @@ apps/community/plant-care/
   translations.json    optional
 ```
 
-An app is a database to start from: tables of typed fields (text, markdown, number, yes or no, date, choice, tags, counter, person, link, a row of another table). Get makes one on the phone, encrypted end to end, which the person can share, sync over relays or only nearby, and let bots read. The schema format is in [docs/databases.md](https://github.com/waggr-gb/Isolink/blob/main/docs/databases.md); [`apps/official/`](apps/official/) has examples.
+An app is a database to start from: tables of typed fields (text, markdown, number, yes or no, date, choice, tags, counter, person, link, a row of another table). Get makes one on the phone, encrypted end to end, which the person can share, sync over relays or only nearby, and let bots read. The schema format is in [docs/databases.md](https://github.com/orimovo/Isolink/blob/main/docs/databases.md); [`apps/official/`](apps/official/) has examples.
 
 ```json
 {
@@ -173,7 +173,7 @@ An app can also carry its own screens in TSX (`"main": "src/app.tsx"`) and use p
 "needs": { "system": ["remind", { "name": "calendar.add", "optional": true }] }
 ```
 
-The app asks for the needed ones when it first opens and the optional ones the first time they're used. The names, what each does on each platform, and the `isolink/system` module are in [docs/databases.md](https://github.com/waggr-gb/Isolink/blob/main/docs/databases.md#using-the-phone-or-computer). An app with `needs.system` needs `"minApp": "0.26.37"` in its listing.
+The app asks for the needed ones when it first opens and the optional ones the first time they're used. The names, what each does on each platform, and the `isolink/system` module are in [docs/databases.md](https://github.com/orimovo/Isolink/blob/main/docs/databases.md#using-the-phone-or-computer). An app with `needs.system` needs `"minApp": "0.26.37"` in its listing.
 
 ### listing.json
 
