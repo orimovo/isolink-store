@@ -13,7 +13,31 @@ permissions:
   contents: read
 
 jobs:
+  # Docs-only pull requests skip the check; ci-ok still reports. Every file in
+  # a pack, card, effect, story, app or example folder counts, Markdown included.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.c.outputs.code }}
+    steps:
+      - id: c
+        uses: orimovo/mergify-config/changes@v1
+        with:
+          code-paths: |
+            themes/**
+            cards/**
+            effects/**
+            stories/**
+            apps/**
+            examples/**
+
   check:
+    needs: changes
+    # A pull request from outside always runs, so the community-folders rule
+    # below still stops one that only changes docs.
+    if: needs.changes.outputs.code == 'true' || (github.event_name == 'pull_request' && !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -77,3 +101,14 @@ jobs:
       - name: Check the examples
         if: steps.get.outputs.ok == '1'
         run: '"$RUNNER_TEMP/theme-store" check examples'
+
+  # The one check the organization ruleset requires. It runs always, so a
+  # failed or cancelled job above turns it red instead of leaving it skipped.
+  ci-ok:
+    if: always()
+    needs: [changes, check]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: orimovo/mergify-config/ci-ok@v1
+        with:
+          needs: ${{ toJSON(needs) }}
